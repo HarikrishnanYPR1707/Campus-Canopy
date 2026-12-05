@@ -8,6 +8,8 @@
   --shadow-lg:0 2px 4px rgba(14,26,43,.05),0 50px 90px -30px rgba(14,26,43,.35);
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
@@ -20,6 +22,9 @@ svg{display:block}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,48px);position:relative}
 main,footer{position:relative;z-index:2}
+
+/* Scroll progress */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--sun),var(--azure));transform:scaleX(0);transform-origin:left;pointer-events:none}
 
 /* 3D canvas + grain */
 .scene{position:fixed;inset:0;z-index:1;pointer-events:none}

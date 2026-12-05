@@ -22,9 +22,18 @@ export default function App() {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     window.scrollTo(0, 0)
     if (reduce) return
-    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true })
+    const lenis = new Lenis({
+      lerp: 0.075,          // lower = softer, longer glide
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      syncTouch: true,      // smooth scrolling on phones and tablets too
+      syncTouchLerp: 0.085,
+      touchMultiplier: 1.3,
+    })
     app.lenis = lenis
     lenis.on('scroll', ScrollTrigger.update)
+    // Lenis takes over scrolling, so the browser's own smooth scrolling must be off
+    document.documentElement.style.scrollBehavior = 'auto'
     const raf = (t) => lenis.raf(t * 1000)
     gsap.ticker.add(raf)
     lenis.stop()
@@ -49,6 +58,12 @@ export default function App() {
       .to(S, { rain: 1, duration: 2.5, ease: 'power1.in' }, '<')
       .from('.hero .fade', { y: 40, opacity: 0, duration: 1, stagger: 0.1, ease: 'expo.out' }, '<0.4')
       .from('.nav-shell nav', { y: -100, opacity: 0, duration: 1, ease: 'expo.out' }, '<')
+
+    /* ---------- Scroll progress bar ---------- */
+    gsap.to('.scroll-progress', {
+      scaleX: 1, ease: 'none',
+      scrollTrigger: { start: 0, end: 'max', scrub: 0.3 },
+    })
 
     /* ---------- Hero exits ---------- */
     gsap.to('.hero-inner', {
@@ -145,6 +160,7 @@ export default function App() {
     <div ref={root}>
       <Suspense fallback={null}><Scene /></Suspense>
       <div className="grain" aria-hidden="true" />
+      <div className="scroll-progress" aria-hidden="true" />
       <Cursor />
       <Preloader />
       <Nav />

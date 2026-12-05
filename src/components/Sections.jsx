@@ -9,8 +9,9 @@ import { app } from '../state'
 const go = (id) => (e) => {
   e.preventDefault()
   const el = document.querySelector(id)
-  if (app.lenis) app.lenis.scrollTo(el, { duration: 1.6 })
-  else el?.scrollIntoView({ behavior: 'smooth' })
+  if (!el) return
+  if (app.lenis) app.lenis.scrollTo(el, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) })
+  else el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
 }
 
 /* ---------------- Preloader ---------------- */
