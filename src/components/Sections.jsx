@@ -11,7 +11,7 @@ const go = (id) => (e) => {
   const el = document.querySelector(id)
   if (!el) return
   if (app.lenis) app.lenis.scrollTo(el, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) })
-  else el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  else el.scrollIntoView({ behavior: 'smooth' })
 }
 
 /* ---------------- Preloader ---------------- */

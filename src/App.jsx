@@ -21,9 +21,11 @@ export default function App() {
   useEffect(() => {
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     window.scrollTo(0, 0)
-    if (reduce) return
+    // Smooth scrolling stays on even when the OS asks for reduced motion
+    // (Windows turns that on whenever "Animation effects" is off).
     const lenis = new Lenis({
-      lerp: 0.075,          // lower = softer, longer glide
+      lerp: reduce ? 0.1 : 0.075, // lower = softer, longer glide
+      respectReducedMotion: false, // Lenis would otherwise switch itself off
       smoothWheel: true,
       wheelMultiplier: 0.9,
       syncTouch: true,      // smooth scrolling on phones and tablets too
@@ -32,8 +34,6 @@ export default function App() {
     })
     app.lenis = lenis
     lenis.on('scroll', ScrollTrigger.update)
-    // Lenis takes over scrolling, so the browser's own smooth scrolling must be off
-    document.documentElement.style.scrollBehavior = 'auto'
     const raf = (t) => lenis.raf(t * 1000)
     gsap.ticker.add(raf)
     lenis.stop()
