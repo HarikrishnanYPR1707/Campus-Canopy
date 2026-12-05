@@ -1,7 +1,12 @@
 :root{
   --cream:#FFFCF5; --paper:#fff; --sun:#FFC93C; --sun-deep:#F2A900; --sun-soft:#FFF3CC;
   --azure:#2F6BFF; --azure-soft:#E6EEFF; --ink:#0E1A2B; --ink-2:#4A5568; --ink-3:#8A94A6;
-  --line:#EEE8DA; --max:1280px;
+  --line:#EEE8DA;
+  /* Layout: content never wider than --max; side gutters scale with the screen */
+  --max:1200px;
+  --gutter:clamp(20px,4vw,48px);
+  /* distance from the screen edge to the content column, for full-bleed elements */
+  --edge:max(var(--gutter),calc((100vw - var(--max)) / 2));
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --shadow:0 1px 2px rgba(14,26,43,.04),0 14px 36px -14px rgba(14,26,43,.16);
@@ -18,7 +23,7 @@ svg{display:block}
 ::selection{background:var(--sun);color:var(--ink)}
 :focus-visible{outline:3px solid var(--azure);outline-offset:3px;border-radius:10px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,48px);position:relative}
+.wrap{width:100%;max-width:calc(var(--max) + var(--gutter) * 2);margin:0 auto;padding:0 var(--gutter);position:relative}
 main,footer{position:relative;z-index:2}
 
 /* Scroll progress */
@@ -83,7 +88,7 @@ section{position:relative;padding:clamp(90px,14vw,170px) 0}
 .pl-note{font-size:.95rem;font-weight:500}
 
 /* Nav */
-.nav-shell{position:fixed;top:16px;left:0;right:0;z-index:50;padding:0 16px}
+.nav-shell{position:fixed;top:16px;left:0;right:0;z-index:50;padding:0 var(--gutter)}
 nav{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 0 0 1px rgba(14,26,43,.06),0 10px 30px -14px rgba(14,26,43,.2)}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.55rem;font-weight:700;text-decoration:none;letter-spacing:-.03em}
 .logo-mark{width:34px;height:34px;border-radius:11px;background:var(--sun);display:grid;place-items:center}
@@ -131,7 +136,7 @@ nav{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-c
 /* How */
 .how{padding:0;overflow:hidden}
 .how-pin{height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;perspective:1400px}
-.how-track{display:flex;gap:28px;padding:0 clamp(20px,6vw,90px);width:max-content;align-items:center;will-change:transform;transform-style:preserve-3d}
+.how-track{display:flex;gap:28px;padding:0 var(--edge);width:max-content;align-items:center;will-change:transform;transform-style:preserve-3d}
 .how-intro{width:min(560px,80vw);flex:none;padding-right:40px}
 .how-hint{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-weight:600;font-size:.9rem;color:var(--ink-2)}
 .how-hint svg{width:18px;height:18px;animation:nudge 1.4s ease-in-out infinite}
@@ -149,12 +154,12 @@ nav{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-c
 .tone-paper .how-ico{background:var(--sun-soft)}
 .tone-ink{background:var(--ink);color:#fff}
 .tone-ink .how-ico{background:var(--sun);color:var(--ink)}
-.how-progress{position:absolute;left:clamp(20px,6vw,90px);right:clamp(20px,6vw,90px);bottom:6vh;height:3px;background:rgba(14,26,43,.1);border-radius:3px;overflow:hidden}
+.how-progress{position:absolute;left:var(--edge);right:var(--edge);bottom:6vh;height:3px;background:rgba(14,26,43,.1);border-radius:3px;overflow:hidden}
 .how-progress span{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
 @media(max-width:899px),(prefers-reduced-motion:reduce){
   .how{padding:110px 0}
   .how-pin{height:auto;display:block}
-  .how-track{flex-direction:column;width:auto;align-items:stretch;padding:0 20px}
+  .how-track{flex-direction:column;width:100%;max-width:calc(var(--max) + var(--gutter) * 2);margin:0 auto;align-items:stretch;padding:0 var(--gutter)}
   .how-intro{width:auto;padding:0 0 20px}
   .how-card{width:100%;height:auto;min-height:340px;gap:60px}
   .how-progress,.how-hint{display:none}
