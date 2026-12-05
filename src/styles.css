@@ -15,10 +15,10 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
-html.is-loading{overflow:hidden}
-/* Always reserve the scrollbar's space so nothing shifts when it appears or hides */
-html{scrollbar-gutter:stable}
+/* While scrolling is locked the scrollbar is hidden; padding equal to its width
+   (--sbw, measured in App.jsx; 0 on overlay-scrollbar devices) keeps the layout
+   from shifting when it comes back. */
+.lenis.lenis-stopped,html.is-loading{overflow:hidden;padding-right:var(--sbw,0px)}
 body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 svg{display:block}

@@ -44,7 +44,14 @@ export default function App() {
     /* ---------- Intro ---------- */
     const num = document.getElementById('pl-num')
     const c = { v: 0 }
-    // Unlocks scrolling (and shows the scrollbar) the moment the loader starts leaving
+    // Measure the browser's scrollbar width (0 for overlay scrollbars on Mac/phones)
+    const probe = document.createElement('div')
+    probe.style.cssText = 'position:absolute;top:-9999px;width:100px;height:100px;overflow:scroll'
+    document.body.appendChild(probe)
+    document.documentElement.style.setProperty('--sbw', probe.offsetWidth - probe.clientWidth + 'px')
+    probe.remove()
+
+    // Unlocks scrolling and shows the scrollbar, right after the loader has gone
     const unlock = () => { app.lenis?.start(); document.documentElement.classList.remove('is-loading') }
     const LOAD = reduce ? 0.4 : 3.6 // seconds for the 0 → 100 counter
     const intro = gsap.timeline({ onComplete: unlock })
@@ -53,10 +60,10 @@ export default function App() {
       .to(c, { v: 100, duration: LOAD, ease: 'power2.inOut', onUpdate: () => (num.textContent = Math.round(c.v)) })
       .to('.pl-bar span', { scaleX: 1, duration: LOAD, ease: 'power2.inOut' }, 0)
       .to('.pl-inner', { y: -40, opacity: 0, duration: 0.5, ease: 'power2.in' }, '+=0.35') // brief hold on 100%
-      .call(unlock)
       .to('.pl-curtain.c1', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '-=0.1')
       .to('.pl-curtain.c2', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '<0.1')
       .set('.preloader', { display: 'none' })
+      .call(unlock)
       .from('.hero-title .ch', { yPercent: 115, rotate: 10, duration: 1.2, stagger: 0.03, ease: 'expo.out' }, '-=0.6')
       .to(S, { open: 1, duration: 2.2, ease: 'elastic.out(1, 0.45)' }, '<')
       .to(S, { rain: 1, duration: 2.5, ease: 'power1.in' }, '<')
