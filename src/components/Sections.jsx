@@ -51,7 +51,8 @@ export function Nav() {
         <ul className="nav-links">
           <li><a href="#how" onClick={go('#how')}>How it works</a></li>
           <li><a href="#faq" onClick={go('#faq')}>FAQ</a></li>
-          <li><a href="#stations" onClick={go('#stations')} className="btn btn-ink btn-sm">Find a station</a></li>
+          <li><a href="#stations" onClick={go('#stations')}>Stations</a></li>
+          <li><a href="#/app" className="btn btn-ink btn-sm">Borrow</a></li>
         </ul>
       </nav>
     </div>
@@ -73,8 +74,8 @@ export function Hero() {
             Scan a station on campus, borrow a sturdy umbrella, and drop it back at any station when the sky clears.
           </p>
           <div className="hero-cta fade">
-            <Magnetic><a href="#stations" onClick={go('#stations')} className="btn btn-sun" data-cursor="Go">Find a station <Icon.arrow /></a></Magnetic>
-            <Magnetic><a href="#how" onClick={go('#how')} className="btn btn-line">How it works</a></Magnetic>
+            <Magnetic><a href="#/app" className="btn btn-sun" data-cursor="Go">Borrow an umbrella <Icon.arrow /></a></Magnetic>
+            <Magnetic><a href="#stations" onClick={go('#stations')} className="btn btn-line">Find a station</a></Magnetic>
           </div>
         </div>
         <div className="hero-stats fade">
@@ -352,7 +353,10 @@ export function Footer() {
         </div>
         <div className="foot-row">
           <p>Umbrella borrowing for University of Strathclyde students. Campus Canopy is an independent service and is not affiliated with or endorsed by the University of Strathclyde.</p>
-          <a href="#top" onClick={go('#top')} className="btn btn-line btn-sm">Back to top ↑</a>
+          <div className="foot-links">
+            <a href="#/admin" className="foot-staff">Staff</a>
+            <a href="#top" onClick={go('#top')} className="btn btn-line btn-sm">Back to top ↑</a>
+          </div>
         </div>
       </div>
     </footer>

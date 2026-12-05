@@ -1,12 +1,12 @@
 export const STATIONS = [
-  { name: 'Andersonian Library', where: 'Curran Building, main entrance', type: 'study', tag: 'Study' },
-  { name: 'Technology & Innovation Centre', where: 'TIC, George Street', type: 'teaching', tag: 'Teaching' },
-  { name: 'Learning & Teaching Building', where: 'Richmond Street entrance', type: 'teaching', tag: 'Teaching' },
-  { name: 'Royal College Building', where: 'George Street entrance', type: 'teaching', tag: 'Teaching' },
-  { name: 'Graham Hills Building', where: 'George Street entrance', type: 'teaching', tag: 'Teaching' },
-  { name: 'Livingstone Tower', where: 'Richmond Street entrance', type: 'teaching', tag: 'Teaching' },
-  { name: 'James Weir Building', where: 'Montrose Street entrance', type: 'teaching', tag: 'Teaching' },
-  { name: 'Strathclyde Sport', where: 'Cathedral Street entrance', type: 'sport', tag: 'Sport' },
+  { id: 'lib', name: 'Andersonian Library', where: 'Curran Building, main entrance', type: 'study', tag: 'Study' },
+  { id: 'tic', name: 'Technology & Innovation Centre', where: 'TIC, George Street', type: 'teaching', tag: 'Teaching' },
+  { id: 'ltb', name: 'Learning & Teaching Building', where: 'Richmond Street entrance', type: 'teaching', tag: 'Teaching' },
+  { id: 'rcb', name: 'Royal College Building', where: 'George Street entrance', type: 'teaching', tag: 'Teaching' },
+  { id: 'ghb', name: 'Graham Hills Building', where: 'George Street entrance', type: 'teaching', tag: 'Teaching' },
+  { id: 'lt', name: 'Livingstone Tower', where: 'Richmond Street entrance', type: 'teaching', tag: 'Teaching' },
+  { id: 'jwb', name: 'James Weir Building', where: 'Montrose Street entrance', type: 'teaching', tag: 'Teaching' },
+  { id: 'sport', name: 'Strathclyde Sport', where: 'Cathedral Street entrance', type: 'sport', tag: 'Sport' },
 ]
 
 export const FAQS = [
