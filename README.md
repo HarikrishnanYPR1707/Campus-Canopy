@@ -15,11 +15,11 @@ npm run build
 Outputs a single self-contained file at `dist/index.html` that opens directly in a browser.
 
 ## Where to change things
-- Stations, prices, FAQ: `src/data.js`
+- Stations, FAQ: `src/data.js`
 - 3D umbrella position per section: `KEYS` in `src/state.js`
 - 3D scene (umbrella, rain, droplets): `src/components/Scene.jsx`
 - Page sections: `src/components/Sections.jsx`
 - Map modal: `src/components/StationModal.jsx`
 - Scroll animations: `src/App.jsx`
 
-Prices and station locations are placeholders.
+Station locations and the prices mentioned in the copy are placeholders.

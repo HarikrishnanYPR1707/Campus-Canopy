@@ -9,9 +9,6 @@ export const STATIONS = [
   { name: 'Strathclyde Sport', where: 'Cathedral Street entrance', type: 'sport', tag: 'Sport' },
 ]
 
-export const PRICE_PER_DAY = 1
-export const CAP = 12
-
 export const FAQS = [
   ['Can I return it to a different station?', 'Yes. Return it to any station on campus. Your rental ends when you dock it and scan.'],
   ['What if I forget to return it?', "You're charged £1 for each 24 hours you have it. Charges stop at £12, and after that the umbrella is yours to keep."],

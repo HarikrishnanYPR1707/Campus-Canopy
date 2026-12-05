@@ -5,7 +5,7 @@ import { useGSAP } from '@gsap/react'
 import Lenis from 'lenis'
 import { S, KEYS, app } from './state'
 import { Cursor } from './components/ui'
-import { Preloader, Nav, Hero, Marquee, Manifesto, How, Pricing, Stations, Why, Faq, Cta, Footer } from './components/Sections'
+import { Preloader, Nav, Hero, Marquee, Manifesto, How, Stations, Why, Faq, Cta, Footer } from './components/Sections'
 import StationModal from './components/StationModal'
 
 const Scene = lazy(() => import('./components/Scene'))
@@ -127,7 +127,7 @@ export default function App() {
     })
 
     /* ---------- 3D choreography: umbrella moves between sections ---------- */
-    const order = ['manifesto', 'how', 'pricing', 'stations', 'why', 'cta']
+    const order = ['manifesto', 'how', 'stations', 'why', 'cta']
     let prev = KEYS.hero
     order.forEach((id) => {
       const to = KEYS[id]
@@ -180,7 +180,6 @@ export default function App() {
         <Marquee />
         <Manifesto />
         <How />
-        <Pricing />
         <Stations onOpen={openStation} />
         <Why />
         <Faq />

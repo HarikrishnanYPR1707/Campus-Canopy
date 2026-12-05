@@ -3,7 +3,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
 import { Icon, Split, Magnetic } from './ui'
-import { STATIONS, PRICE_PER_DAY, CAP, FAQS } from '../data'
+import { STATIONS, FAQS } from '../data'
 import { app } from '../state'
 
 const go = (id) => (e) => {
@@ -50,7 +50,6 @@ export function Nav() {
         </a>
         <ul className="nav-links">
           <li><a href="#how" onClick={go('#how')}>How it works</a></li>
-          <li><a href="#pricing" onClick={go('#pricing')}>Pricing</a></li>
           <li><a href="#faq" onClick={go('#faq')}>FAQ</a></li>
           <li><a href="#stations" onClick={go('#stations')} className="btn btn-ink btn-sm">Find a station</a></li>
         </ul>
@@ -178,79 +177,6 @@ export function How() {
   )
 }
 
-/* ---------------- Pricing ---------------- */
-export function Pricing() {
-  const [days, setDays] = useState(1)
-  const totalRef = useRef()
-  const shown = useRef({ v: 1 })
-  const cost = Math.min(days * PRICE_PER_DAY, CAP)
-  const capped = days * PRICE_PER_DAY >= CAP
-
-  useEffect(() => {
-    gsap.to(shown.current, {
-      v: cost, duration: 0.6, ease: 'power3.out',
-      onUpdate: () => { if (totalRef.current) totalRef.current.textContent = '£' + Math.round(shown.current.v) },
-    })
-    gsap.fromTo(`.pips .pip:nth-child(${days})`, { scale: 0.5 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' })
-  }, [cost, days])
-
-  const msg = days === 1
-    ? 'Borrow before your 9am and return after your last class.'
-    : !capped ? 'Return it any time. You only pay for the days you have it.'
-      : `You've reached the £${CAP} cap, so the umbrella is now yours to keep.`
-
-  return (
-    <section className="pricing" id="pricing">
-      <div className="wrap">
-        <div className="price-head">
-          <div>
-            <p className="eyebrow up">Pay per use</p>
-            <h2 className="split-reveal"><Split text="Only pay" /> <Split text="when it rains." className="it" /></h2>
-          </div>
-          <p className="lead up">No subscription and no sign-up fee. You pay for the days you have an umbrella, and nothing when you don't.</p>
-        </div>
-
-        <div className="price-grid">
-          <div className="card price-card up">
-            <div className="price-big"><span className="cur">£</span><span className="num">1</span></div>
-            <p className="per">per 24 hours</p>
-            <ul className="ticks">
-              <li>First 24 hours: £1</li>
-              <li>Each extra 24 hours: £1</li>
-              <li>Charges stop at £{CAP}. After that, the umbrella is yours to keep.</li>
-              <li>Return to any station, not just the one you took it from.</li>
-            </ul>
-          </div>
-
-          <div className="card calc up">
-            <div className="calc-head">
-              <label htmlFor="days">How long will you keep it?</label>
-              <output htmlFor="days">{days} {days === 1 ? 'day' : 'days'}</output>
-            </div>
-            <input
-              type="range" id="days" min="1" max="14" value={days}
-              onChange={(e) => setDays(+e.target.value)}
-              style={{ '--p': ((days - 1) / 13) * 100 + '%' }}
-              aria-describedby="calc-msg"
-            />
-            <div className="pips" aria-hidden="true">
-              {Array.from({ length: 14 }, (_, i) => (
-                <span key={i} className={`pip ${i < days ? 'on' : ''} ${i >= CAP ? 'free' : ''}`}><Icon.umb /></span>
-              ))}
-            </div>
-            <div className="total">
-              <small>You'd pay</small>
-              <b ref={totalRef}>£1</b>
-            </div>
-            <p className="calc-msg" id="calc-msg" aria-live="polite">{msg}</p>
-          </div>
-        </div>
-        <p className="fine up">Example pricing. Final prices and terms are confirmed in the app before you borrow.</p>
-      </div>
-    </section>
-  )
-}
-
 /* ---------------- Stations ---------------- */
 function StationCard({ s, i, onOpen }) {
   const ref = useRef()
@@ -303,7 +229,7 @@ export function Stations({ onOpen }) {
   return (
     <section className="stations" id="stations">
       <div className="wrap">
-        <div className="price-head">
+        <div className="sec-head">
           <div>
             <p className="eyebrow up">Find a station</p>
             <h2 className="split-reveal"><Split text="Across John Anderson" /> <Split text="Campus." className="it" /></h2>
