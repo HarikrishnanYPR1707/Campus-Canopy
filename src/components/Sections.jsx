@@ -19,7 +19,7 @@ export function Preloader() {
   return (
     <div className="preloader" aria-hidden="true">
       <div className="pl-inner">
-        <div className="pl-logo"><span className="logo-mark"><Icon.umb /></span>dreich</div>
+        <div className="pl-logo"><span className="logo-mark"><Icon.umb /></span>Campus Canopy</div>
         <div className="pl-count"><span id="pl-num">0</span><i>%</i></div>
         <div className="pl-bar"><span /></div>
         <p className="pl-note">Checking the forecast… it's raining.</p>
@@ -45,8 +45,8 @@ export function Nav() {
   return (
     <div className="nav-shell" ref={ref}>
       <nav aria-label="Main">
-        <a href="#top" onClick={go('#top')} className="logo" aria-label="Dreich home">
-          <span className="logo-mark"><Icon.umb /></span>dreich
+        <a href="#top" onClick={go('#top')} className="logo" aria-label="Campus Canopy home">
+          <span className="logo-mark"><Icon.umb /></span><span className="logo-text">Campus Canopy</span>
         </a>
         <ul className="nav-links">
           <li><a href="#how" onClick={go('#how')}>How it works</a></li>
@@ -145,7 +145,7 @@ export function Manifesto() {
 
 /* ---------------- How it works (horizontal) ---------------- */
 const STEPS = [
-  { n: '01', icon: Icon.phone, title: 'Get the app', text: 'Download Dreich, sign up in a couple of minutes, and add a payment card once.', tone: 'sun' },
+  { n: '01', icon: Icon.phone, title: 'Get the app', text: 'Download Campus Canopy, sign up in a couple of minutes, and add a payment card once.', tone: 'sun' },
   { n: '02', icon: Icon.qr, title: 'Scan a station', text: 'Scan the QR code on any campus station and an umbrella is released.', tone: 'azure' },
   { n: '03', icon: Icon.umb, title: 'Stay dry', text: 'Lecture, lab, lunch or the walk home. Keep it as long as you need.', tone: 'paper' },
   { n: '04', icon: Icon.ret, title: 'Return anywhere', text: 'Dock it at any station and scan again. Your rental ends right there.', tone: 'ink' },
@@ -419,9 +419,13 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <div className="foot-word" aria-hidden="true">{'dreich'.split('').map((c, i) => <span key={i}>{c}</span>)}</div>
+        <div className="foot-word" aria-hidden="true">
+          {['Campus', 'Canopy'].map((w) => (
+            <div className="fw-line" key={w}>{w.split('').map((c, i) => <span key={i}>{c}</span>)}</div>
+          ))}
+        </div>
         <div className="foot-row">
-          <p>Umbrella borrowing for University of Strathclyde students. Dreich is an independent service and is not affiliated with or endorsed by the University of Strathclyde.</p>
+          <p>Umbrella borrowing for University of Strathclyde students. Campus Canopy is an independent service and is not affiliated with or endorsed by the University of Strathclyde.</p>
           <a href="#top" onClick={go('#top')} className="btn btn-line btn-sm">Back to top ↑</a>
         </div>
       </div>

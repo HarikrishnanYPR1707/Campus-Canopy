@@ -1,4 +1,4 @@
-# Dreich: umbrella borrowing for Strathclyde students
+# Campus Canopy: umbrella borrowing for Strathclyde students
 
 Landing page built with React, Three.js (React Three Fiber), GSAP + ScrollTrigger and Lenis.
 
