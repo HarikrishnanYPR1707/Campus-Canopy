@@ -64,7 +64,7 @@ export default function App() {
       .to('.pl-curtain.c2', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '<0.1')
       .set('.preloader', { display: 'none' })
       .call(unlock)
-      .from('.hero-title .ch', { yPercent: 115, rotate: 10, duration: 1.2, stagger: 0.03, ease: 'expo.out' }, '-=0.6')
+      .from('.hero-title .ch', { yPercent: 150, rotate: 10, duration: 1.2, stagger: 0.03, ease: 'expo.out' }, '-=0.6')
       .to(S, { open: 1, duration: 2.2, ease: 'elastic.out(1, 0.45)' }, '<')
       .to(S, { rain: 1, duration: 2.5, ease: 'power1.in' }, '<')
       .from('.hero .fade', { y: 40, opacity: 0, duration: 1, stagger: 0.1, ease: 'expo.out' }, '<0.4')
@@ -110,7 +110,7 @@ export default function App() {
     /* ---------- Generic reveals ---------- */
     gsap.utils.toArray('.split-reveal').forEach((el) => {
       gsap.from(el.querySelectorAll('.ch'), {
-        yPercent: 115, rotate: 6, duration: 1.1, stagger: 0.018, ease: 'expo.out',
+        yPercent: 150, rotate: 6, duration: 1.1, stagger: 0.018, ease: 'expo.out',
         scrollTrigger: { trigger: el, start: 'top 85%' },
       })
     })
@@ -154,7 +154,7 @@ export default function App() {
       scrollTrigger: { trigger: '.bento', start: 'top 85%' },
     })
     gsap.from('.foot-word span', {
-      yPercent: 100, duration: 1.2, stagger: 0.06, ease: 'expo.out',
+      yPercent: 150, duration: 1.2, stagger: 0.06, ease: 'expo.out',
       scrollTrigger: { trigger: '.footer', start: 'top 85%' },
     })
 
