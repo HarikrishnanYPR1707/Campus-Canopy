@@ -102,7 +102,6 @@ export default function StationModal({ data, onClose }) {
           <p className="m-where anim swap"><Icon.pin />{s.where}</p>
           <ul className="facts anim">
             <li><span>Borrow</span><b>Scan the station QR</b></li>
-            <li><span>Price</span><b>£1 per 24 hours</b></li>
             <li><span>Return</span><b>Any campus station</b></li>
           </ul>
           <div className="m-actions anim">

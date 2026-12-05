@@ -70,7 +70,7 @@ export function Hero() {
         </h1>
         <div className="hero-bottom">
           <p className="lead fade">
-            Scan a station on campus, borrow a sturdy umbrella from £1, and drop it back at any station when the sky clears.
+            Scan a station on campus, borrow a sturdy umbrella, and drop it back at any station when the sky clears.
           </p>
           <div className="hero-cta fade">
             <Magnetic><a href="#stations" onClick={go('#stations')} className="btn btn-sun" data-cursor="Go">Find a station <Icon.arrow /></a></Magnetic>
@@ -78,7 +78,7 @@ export function Hero() {
           </div>
         </div>
         <div className="hero-stats fade">
-          <div><b>£1</b><span>per 24 hours</span></div>
+          <div><b>1 min</b><span>to borrow</span></div>
           <div><b>{STATIONS.length}</b><span>campus stations</span></div>
           <div><b>Any</b><span>station to return</span></div>
         </div>
@@ -115,7 +115,7 @@ export function Marquee() {
     gsap.ticker.add(tick)
     return () => gsap.ticker.remove(tick)
   })
-  const a = ['Scan', 'Borrow', 'Stay dry', 'Return anywhere', 'From £1', 'Made for Strathclyde']
+  const a = ['Scan', 'Borrow', 'Stay dry', 'Return anywhere', 'Lecture to lab', 'Made for Strathclyde']
   const b = ['Library', 'TIC', 'Royal College', 'Livingstone Tower', 'James Weir', 'Strathclyde Sport']
   return (
     <div className="marquee" aria-hidden="true">
@@ -144,7 +144,7 @@ export function Manifesto() {
 
 /* ---------------- How it works (horizontal) ---------------- */
 const STEPS = [
-  { n: '01', icon: Icon.phone, title: 'Get the app', text: 'Download Campus Canopy, sign up in a couple of minutes, and add a payment card once.', tone: 'sun' },
+  { n: '01', icon: Icon.phone, title: 'Get the app', text: 'Download Campus Canopy and sign up in a couple of minutes.', tone: 'sun' },
   { n: '02', icon: Icon.qr, title: 'Scan a station', text: 'Scan the QR code on any campus station and an umbrella is released.', tone: 'azure' },
   { n: '03', icon: Icon.umb, title: 'Stay dry', text: 'Lecture, lab, lunch or the walk home. Keep it as long as you need.', tone: 'paper' },
   { n: '04', icon: Icon.ret, title: 'Return anywhere', text: 'Dock it at any station and scan again. Your rental ends right there.', tone: 'ink' },
@@ -157,7 +157,7 @@ export function How() {
           <div className="how-intro">
             <p className="eyebrow">How it works</p>
             <h2 className="split-reveal"><Split text="Dry in under" /> <Split text="a minute." className="it" /></h2>
-            <p className="lead">No queues, no desks, no deposits to chase. Four steps between you and a dry walk to class.</p>
+            <p className="lead">No queues, no desks, no paperwork. Four steps between you and a dry walk to class.</p>
             <div className="how-hint"><Icon.arrow /> Keep scrolling</div>
           </div>
           {STEPS.map((s) => (
@@ -273,7 +273,7 @@ export function Why() {
             <h3>Built for Glasgow weather.</h3>
             <p>Sturdy, wind-ready umbrellas, checked and kept in shape between borrows. Not the kind that turns inside out on Rottenrow.</p>
           </div>
-          <div className="b-card"><span className="b-ico"><Icon.wallet /></span><h3>Student budget</h3><p>£1 when you need it, instead of a new umbrella every time you leave yours at the flat.</p></div>
+          <div className="b-card"><span className="b-ico"><Icon.umb /></span><h3>Never caught out</h3><p>Left yours at the flat? Grab one on the way to class instead of buying another.</p></div>
           <div className="b-card"><span className="b-ico"><Icon.leaf /></span><h3>Less waste</h3><p>Shared umbrellas get used again and again, so fewer broken ones end up in campus bins.</p></div>
           <div className="b-card"><span className="b-ico"><Icon.pin /></span><h3>Always close</h3><p>Stations sit at the buildings you already go to, so one is never far away.</p></div>
           <div className="b-card b-azure"><span className="b-ico"><Icon.ret /></span><h3>Return anywhere</h3><p>Borrow at the library, drop it at Strathclyde Sport. Any station works.</p></div>

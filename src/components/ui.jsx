@@ -11,7 +11,6 @@ export const Icon = {
   qr: (p) => <svg viewBox="0 0 24 24" {...P} {...p}><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M14 14h3v3M21 14v.01M14 21h7v-4" /></svg>,
   ret: (p) => <svg viewBox="0 0 24 24" {...P} {...p}><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg>,
   leaf: (p) => <svg viewBox="0 0 24 24" {...P} {...p}><path d="M11 20A7 7 0 0 1 4 13c0-6 5-9 16-10-1 11-4 16-9 17z" /><path d="M4 21c3-6 6-9 11-12" /></svg>,
-  wallet: (p) => <svg viewBox="0 0 24 24" {...P} {...p}><rect x="2.5" y="6" width="19" height="14" rx="3" /><path d="M16.5 13h.01M2.5 10h19M6 6l9-3 1.5 3" /></svg>,
   close: (p) => <svg viewBox="0 0 24 24" {...P} strokeWidth={2.4} {...p}><path d="M6 6l12 12M18 6L6 18" /></svg>,
   search: (p) => <svg viewBox="0 0 24 24" {...P} strokeWidth={2.2} {...p}><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>,
   wind: (p) => <svg viewBox="0 0 24 24" {...P} {...p}><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7" /></svg>,

@@ -11,9 +11,8 @@ export const STATIONS = [
 
 export const FAQS = [
   ['Can I return it to a different station?', 'Yes. Return it to any station on campus. Your rental ends when you dock it and scan.'],
-  ['What if I forget to return it?', "You're charged £1 for each 24 hours you have it. Charges stop at £12, and after that the umbrella is yours to keep."],
-  ['What if the umbrella breaks?', "Glasgow wind happens. Return it to any station and report it in the app. You won't be charged extra for normal wear and tear."],
-  ['How do I pay?', "With the card you add in the app. You're only charged when you borrow."],
+  ['What if I forget to return it?', "Return it to any station whenever you're done. The full borrowing terms will be shown in the app before you borrow."],
+  ['What if the umbrella breaks?', "Glasgow wind happens. Return it to any station and report it in the app so it can be fixed or replaced."],
   ['Who can borrow?', "Campus Canopy is designed around Strathclyde's campus and students. Who can sign up will be confirmed at launch."],
 ]
 

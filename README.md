@@ -22,4 +22,4 @@ Outputs a single self-contained file at `dist/index.html` that opens directly in
 - Map modal: `src/components/StationModal.jsx`
 - Scroll animations: `src/App.jsx`
 
-Station locations and the prices mentioned in the copy are placeholders.
+Station locations are placeholders.
