@@ -17,6 +17,8 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
 html.is-loading{overflow:hidden}
+/* Always reserve the scrollbar's space so nothing shifts when it appears or hides */
+html{scrollbar-gutter:stable}
 body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 svg{display:block}

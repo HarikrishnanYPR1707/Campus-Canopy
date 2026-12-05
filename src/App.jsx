@@ -44,12 +44,16 @@ export default function App() {
     /* ---------- Intro ---------- */
     const num = document.getElementById('pl-num')
     const c = { v: 0 }
-    const intro = gsap.timeline({ onComplete: () => { app.lenis?.start(); document.documentElement.classList.remove('is-loading') } })
+    // Unlocks scrolling (and shows the scrollbar) the moment the loader starts leaving
+    const unlock = () => { app.lenis?.start(); document.documentElement.classList.remove('is-loading') }
+    const LOAD = reduce ? 0.4 : 3.6 // seconds for the 0 → 100 counter
+    const intro = gsap.timeline({ onComplete: unlock })
     document.documentElement.classList.add('is-loading')
     intro
-      .to(c, { v: 100, duration: reduce ? 0.2 : 2, ease: 'power2.inOut', onUpdate: () => (num.textContent = Math.round(c.v)) })
-      .to('.pl-bar span', { scaleX: 1, duration: reduce ? 0.2 : 2, ease: 'power2.inOut' }, 0)
-      .to('.pl-inner', { y: -40, opacity: 0, duration: 0.5, ease: 'power2.in' })
+      .to(c, { v: 100, duration: LOAD, ease: 'power2.inOut', onUpdate: () => (num.textContent = Math.round(c.v)) })
+      .to('.pl-bar span', { scaleX: 1, duration: LOAD, ease: 'power2.inOut' }, 0)
+      .to('.pl-inner', { y: -40, opacity: 0, duration: 0.5, ease: 'power2.in' }, '+=0.35') // brief hold on 100%
+      .call(unlock)
       .to('.pl-curtain.c1', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '-=0.1')
       .to('.pl-curtain.c2', { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '<0.1')
       .set('.preloader', { display: 'none' })
